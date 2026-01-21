@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>QuizMeUp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: white;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      margin-bottom: 40px;
+      font-size: 18px;
+    }
+
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    textarea {
+      width: 100%;
+      background: #020617;
+      border: 1px solid #1e293b;
+      color: white;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 16px;
+      resize: none;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #6366f1;
+    }
+
+    button {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none;
+      color: white;
+      padding: 14px 30px;
+      font-size: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    #output {
+      margin-top: 30px;
+      text-align: left;
+      background: #020617;
+      border: 1px solid #1e293b;
+      padding: 25px;
+      border-radius: 16px;
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #a5b4fc;
+    }
+
+    footer {
+      margin-top: 60px;
+      color: #475569;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">🎓 QuizMeUp</div>
+    <div class="subtitle">Turn any lecture into summaries, flashcards & quizzes instantly.</div>
+
+    <div class="card">
+      <textarea id="inputText" rows="6" placeholder="Paste your notes or lecture text here..."></textarea>
+      <br>
+      <button onclick="generate()">Generate Learning Kit</button>
+
+      <div id="output"></div>
+    </div>
+
+    <footer>
+      © 2026 QuizMeUp · Built for students
+    </footer>
+  </div>
+
+  <script>
+
+  async function generate() {
+    const text = document.getElementById("inputText").value;
+    const output = document.getElementById("output");
+
+    if (!text.trim()) {
+      alert("Please paste some text first!");
+      return;
+    }
+
+    output.innerHTML = "⏳ Generating...";
+
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+
+      const data = await response.json();
+
+      output.innerHTML = `
+        <pre style="white-space: pre-wrap;">${data.result}</pre>
+      `;
+    } catch (err) {
+      output.innerHTML = "Something went wrong.";
+    }
+  }
+
+  </script>
+
+</body>
+</html>
